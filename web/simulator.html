@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRATUM · Underground operations simulator</title>
+<style>
+*{box-sizing:border-box}html,body,#screen{background:#10171d;width:100%;height:100%;padding:0;margin:0;overflow:hidden;color:#f1f5f6;font-family:system-ui,sans-serif}
+#load{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#10171d}section{width:min(86vw,440px)}
+b{color:#f7ae46;letter-spacing:4px}h1{font-size:30px;font-weight:550;margin:12px 0 24px}progress{width:100%;height:6px;accent-color:#69e1cf}p{font-size:15px;color:#aabdc8}a{color:#69e1cf}
+</style></head>
+<body><main id="screen"></main><div id="load"><section><b>STRATUM</b><h1>Underground operations</h1><progress></progress><p id="status">Loading the Qt simulator…</p><p><a href="./">Engineering study</a></p></section></div>
+<script src="Stratum.js"></script><script src="qtloader.js"></script><script>
+const overlay=document.getElementById('load'),message=document.getElementById('status')
+function fail(e){overlay.style.display='grid';message.textContent='Unable to open the simulator. '+String(e); console.error(e)}
+async function launch(){
+  if(!document.createElement('canvas').getContext('webgl2'))throw new Error('Enable WebGL 2 and hardware acceleration.')
+  const r=await fetch('stratum.bin')
+  if(!r.ok)throw new Error('The WebAssembly package could not be fetched.')
+  const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  message.textContent='Preparing 3D geometry and shaders…'
+  const mod=WebAssembly.compile(bytes)
+  await qtLoad({qt:{module:mod,entryFunction:window.Stratum_entry,containerElements:[document.querySelector('#screen')],onLoaded(){overlay.style.display='none'},onExit:e=>fail(e.text||e.code||'Qt exited')},printErr:s=>{console.warn(s);if(/failed to load|is not installed|not available/.test(s))message.textContent=s}})
+}
+launch().catch(fail)
+</script></body></html>

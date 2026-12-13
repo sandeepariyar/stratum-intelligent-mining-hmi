@@ -1,0 +1,14 @@
+sample 2432 277 "Approach face" 318.719 20.2451
+sample 4439 777 "Approach face" 327.523 20.2451
+sample 6440 1281 "Approach face" 338.105 19.8724
+sample 8433 1777 "Reverse" 348.02 19.8119
+sample 10433 2277 "Reverse" 359.297 19.8119
+sample 12429 2777 "Haul to pass" 368.859 19.7672
+sample 14438 3281 "Haul to pass" 378.344 19.6732
+sample 16438 3781 "Haul to pass" 389 19.7661
+sample 18435 4277 "Discharging" 398.031 19.7589
+sample 20437 4781 "Reverse" 408.789 19.7318
+sample 22436 5277 "Reverse" 417.645 19.7572
+sample 24437 5781 "Reverse" 428.078 19.7318
+sample 26436 6281 "Return to face" 439.781 19.5913
+sample 28438 6780 "Task complete" 450.324 19.7379

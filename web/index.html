@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRATUM · Intelligent Underground Operations | Sandeep Pariyar</title>
+<meta name="description" content="A Qt Quick 3D operator interface for a simulated underground loader, with a working load–haul–dump cycle, synthetic range scans and measured graphics profiles.">
+<style>
+:root{color-scheme:dark;--bg:#0e151b;--pane:#162129;--text:#f2f5f6;--ink:#a9bac5;--line:#31414e;--accent:#77e1d0;--gold:#ffba53}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.58 "Segoe UI",system-ui,sans-serif}
+main,nav,footer{width:min(1360px,91vw);margin:auto}header{position:sticky;top:0;background:#0e151bf7;z-index:5;border-bottom:1px solid var(--line)}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+nav{min-height:74px;font-size:15px}a{color:inherit;text-underline-offset:5px}
+nav a,.btn{text-decoration:none}.brand{display:flex;align-items:center;gap:12px;letter-spacing:3.3px;font-weight:720;font-size:18px}
+nav .row{color:var(--ink)}nav a:hover,footer a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:28px;padding:13px 22px;background:var(--accent);color:#082523;border-radius:4px;font-weight:650;transition:background .2s}
+.btn:hover{background:#b4f3e8;color:#082523}nav .btn{padding:9px 16px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:550;letter-spacing:-.043em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(50px,5.8vw,90px);max-width:900px}h2{font-size:clamp(34px,4.2vw,64px);max-width:850px}
+p{color:var(--ink);max-width:64ch}small,.k,.caption,.sub{font:13px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.065em}
+.k{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.13em;margin-bottom:25px}
+.hero,.split{display:grid;grid-template-columns:1.42fr 1fr;gap:6vw;align-items:end}
+.hero{padding:clamp(52px,6.6vw,112px) 0 42px}.hero p{font-size:clamp(17px,1.4vw,21px);margin-bottom:24px}
+.hero .row{justify-content:flex-start}.hero .k{color:var(--accent)}
+figure{width:100%}img{width:100%;height:auto;display:block;background:var(--pane);border:1px solid var(--line);border-radius:4px}figcaption,.caption{color:var(--ink);padding:14px 0}
+section{margin-top:90px;padding-top:42px;border-top:1px solid var(--line)}
+.split{margin-bottom:34px;align-items:start}.split p{margin-top:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+button{color:var(--ink);font:inherit;font-weight:550;cursor:pointer;background:transparent;padding:10px 16px;border:0;border-bottom:3px solid transparent;white-space:nowrap}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+button:hover{color:var(--text);background:var(--pane)}
+.switch{display:flex;gap:10px;overflow:auto;margin-top:22px;margin-bottom:18px}
+#caption{font-size:18px;letter-spacing:normal;line-height:1.5;font-family:inherit;min-height:65px}
+.num{font-size:clamp(49px,6vw,92px);line-height:1.1;letter-spacing:-.06em;font-weight:450;font-variant-numeric:tabular-nums}
+.num em{font-size:.4em;font-style:normal;color:var(--ink);letter-spacing:0}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:36px 0 48px;padding:30px 0;border-block:1px solid var(--line)}
+.metrics div+div{padding-left:12%;border-left:1px solid var(--line)}.metrics small{display:block;color:var(--ink);margin-top:14px}
+.flow{margin-top:24px;background:var(--pane);display:grid;grid-template-columns:repeat(4,1fr);padding:29px;gap:32px;border-top:2px solid #536a7b}
+.flow div{position:relative}.flow b{font-size:19px;font-weight:570}.flow small{color:var(--accent);display:block;margin-bottom:12px}.flow p{font-size:15px;margin-top:6px}
+.flow div:not(:last-child)::after{content:"→";color:var(--accent);position:absolute;top:23px;right:-15px;font-size:22px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:18px}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:18px 10px}th{font-size:15px;color:var(--ink);font-weight:500}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:var(--pane)}.notes{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:22px 0 40px;font-size:16px}
+.end{margin:80px 0;padding:52px 0}.end p{margin-top:19px}footer{min-height:102px;border-top:1px solid var(--line);color:var(--ink)}
+@media(max-width:860px){.hero,.split,.notes,.pair{grid-template-columns:1fr;gap:22px}.flow{grid-template-columns:repeat(2,1fr)}.flow div:after{display:none}.hide{display:none}nav .row{gap:7px}.metrics{gap:10px}.metrics div+div{padding-left:8%}.metrics small{font-size:11px;letter-spacing:0}.num{font-size:clamp(29px,6.6vw,53px)}.k{margin-bottom:16px}section{margin-top:52px}footer{padding:25px 0}.switch{gap:0}button{padding-inline:11px}body{font-size:16px}.brand{font-size:15px}.btn{gap:9px}nav{gap:6px}nav .btn{padding:9px 11px}th,td{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<header><nav><a href="#start" class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#ffba53" stroke-width="5" d="M2 10L18 4 34 10M2 19L18 13 34 19M2 28L18 22 34 28"/></svg>STRATUM</a>
+<div class="row"><a class="hide" href="#machine">Machine</a><a class="hide" href="#workspaces">Workspaces</a><a class="hide" href="#timings">Measurements</a>
+<a class="btn" href="simulator.html">Run simulation <span>↗</span></a></div></nav></header>
+<main id="start">
+<div class="hero"><div><span class="k">Sandeep Pariyar &nbsp; / &nbsp; Design engineering</span><h1>One loader.<br>Two ways out.</h1></div>
+<div><p>What happens when an underground haul route closes with 15.4 tonnes in the bucket? STRATUM lets you block the crossing, follow the detour and see what the operator can still trust.</p>
+<div class="row"><a href="simulator.html" class="btn">Launch Qt WebAssembly <span>↗</span></a><a href="#workspaces">Explore the HMI ↓</a></div></div></div>
+<figure><img src="haul.webp" alt="The battery loader reversing from the loading face with 15.4 tonnes displayed on the native Qt interface" width="1920" height="1080" fetchpriority="high"><figcaption class="row"><small>01 &nbsp; / &nbsp; E16–04 leaving the loading face</small><small>Native Qt Quick 3D &nbsp; · &nbsp; Windows capture</small></figcaption></figure>
+<section id="machine"><span class="k">01 &nbsp; / &nbsp; Mechanical study</span>
+<div class="split"><h2>Start with the pins.</h2><p>The front and rear frames steer around a central joint. The lift arm rotates about a different pin. Moving the bucket changes both cylinder length and pitch. These relationships set the model hierarchy and gave me a way to check the silhouette before adding paint.</p></div>
+<div class="pair"><figure><img src="clay-front.webp" loading="lazy" alt="Early clay geometry, front three-quarter view"><figcaption>01A &nbsp; / &nbsp; Rolled bucket shell and cutting edge</figcaption></figure><figure><img src="clay-rear.webp" loading="lazy" alt="Clay study with the loader articulated and the boom raised"><figcaption>01B &nbsp; / &nbsp; Joint rotation and raised linkage</figcaption></figure></div>
+<div class="notes"><p>The E16 is an original battery-electric concept. Public loader drawings informed the proportions. Its 3.90 m wheelbase, profiled plate sections, revolved wheel hubs and repeated tread blocks are authored in metres.</p>
+<p>The asset generator uses Blender to bake local occlusion. Indexed meshes and vertex finish codes keep secondary details in a few batches. One tyre mesh supplies all four wheels.</p></div>
+<img loading="lazy" src="twin.webp" alt="Interactive machine twin with selectable mechanical assemblies">
+</section>
+<section id="workspaces"><span class="k">02 &nbsp; / &nbsp; Operator decisions</span>
+<div class="split"><h2>Keep the fault in view.</h2><p>The status strip, task controls and six machine readings stay put as the operator changes workspaces. When telemetry fails, the interface replaces live readings with dashes and inhibits travel. Restoring the signal leaves the loader paused.</p></div>
+<div class="switch" id="gallery"></div>
+<figure><img id="scene" src="planning.webp" alt="Mission map showing the C6 detour" width="1920" height="1080"><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<div class="flow" aria-label="Simulation data flow"><div><small>01 &nbsp; SURVEY</small><b>Mine geometry</b><p>Sampled centre lines form the tunnel contour, route graph and collision envelope.</p></div>
+<div><small>02 &nbsp; PLAN</small><b>A* search</b><p>Closing C6 removes one edge. The restricted spur stays excluded from every route.</p></div>
+<div><small>03 &nbsp; SIMULATE</small><b>20 ms steps</b><p>A shared pose drives articulation, wheel distance, hydraulics and synthetic ray origins.</p></div>
+<div><small>04 &nbsp; OBSERVE</small><b>Operator display</b><p>The receiver checks sequence, range and age before presenting local telemetry.</p></div></div>
+<div class="metrics"><div><div class="num">134.58 <em>s</em></div><small>Reference cycle</small></div><div><div class="num">166.84 <em>s</em></div><small>C6 blocked</small></div><div><div class="num">+32.26 <em>s</em></div><small>Simulated detour cost</small></div></div>
+<div class="split"><h2>Try the same decision.</h2><p>Start the mission and tap the speed multiplier twice for 5× playback. Open Mission and block C6 while the bucket fills. In Perception, reduce the ray budget. In Diagnostics, interrupt the link and check which values disappear.</p></div>
+<a class="btn" href="simulator.html">Try the detour <span>↗</span></a>
+</section>
+<section id="timings"><span class="k">03 &nbsp; / &nbsp; Graphics engineering</span>
+<div class="split"><h2>Half the triangles.<br>What changed?</h2><p>The lightweight model removes 52.6% of the loader triangles. On this Intel desktop GPU, all three profiles ran near the display’s 60 Hz cadence. The measurable benefit was a smaller mesh allocation. The reduced model showed no consistent frame-time advantage.</p></div>
+<div id="res" class="switch"><button data-w="1920" aria-pressed="true">1920 × 1080</button><button data-w="1280" aria-pressed="false">1280 × 800</button></div>
+<div class="scroll"><table><thead><tr><th>Profile</th><th>Loader triangles</th><th>3D mesh MiB</th><th>Calls</th><th>Mean ms</th><th>P95 ms</th><th>P99 ms</th><th>FPS</th></tr></thead><tbody id="values"></tbody></table></div>
+<div class="notes"><p>Qt 6.11.2 Release, Windows 11, MinGW and Direct3D 11 on Intel UHD Graphics. The follow view replays the same approach at each setting. A 5.5 second sample follows warm-up. Counts are frame-swap intervals. GPU timing was unavailable.</p><p>These are desktop measurements. The industrial and lightweight profiles adjust tessellation, antialiasing and sensor budgets. Embedded Linux deployment, thermal stability and physical machine behavior still need hardware testing.</p></div>
+<div class="pair"><figure><img loading="lazy" src="compact.webp" alt="Compact operator display"><figcaption>1280 × 800 &nbsp; / &nbsp; Compact display</figcaption></figure><figure><img loading="lazy" src="turn.webp" alt="The vehicle articulates into the crossover"><figcaption>1920 × 1080 &nbsp; / &nbsp; Crossover entry</figcaption></figure></div>
+</section>
+<section class="end"><div class="split"><div><span class="k">04 &nbsp; / &nbsp; Validation boundary</span><h2>Where the model ends.</h2></div>
+<div><p>STRATUM is a portfolio simulation. The mine and machine are fictional. LiDAR samples a simplified collision envelope. Pressure and temperature are workload estimates. No controller, hardware emergency stop or certified autonomous function is connected.</p>
+<p>The Windows build is the engineering reference. The browser runs the same C++ and QML through Qt WebAssembly and WebGL 2. A desktop or landscape display is recommended.</p></div></div>
+<div class="row"><a class="btn" href="simulator.html">Run the simulator <span>↗</span></a><a href="https://github.com/sandeepariyar/stratum-intelligent-mining-hmi">Source, references and test data ↗</a></div></section>
+</main><footer><span>Sandeep Pariyar &nbsp; · &nbsp; Senior Design Engineer</span><small>STRATUM &nbsp; / &nbsp; Intelligent Underground Operations</small></footer>
+<script src="measurements.js"></script><script>
+const views=[
+ ['Mission','planning','C6 is blocked. The map shows a longer route through the west drift while the junction ahead stays reachable.'],
+ ['Perception','perception','Each fan intersects the surveyed wall boundary, floor and roof. The gap between scans and the space behind the first return remain unobserved.'],
+ ['Hydraulics','exploded','Selecting the hydraulic group separates the assemblies and mutes the surrounding structure. In the simulator, manual control moves the lift and tilt pivots.'],
+ ['Discharge','discharge','The loader tips at Ore pass 02. The lip follows the bucket pivot and a timed stream of ore falls onto the grate.'],
+ ['Cab','cab','The cab sightline shows how much the front structure conceals at the approach to a junction.'],
+ ['Diagnostics','diagnostics','An injected oil-temperature fault stops the cycle and leaves a timestamped history beside the pressure trace.'],
+ ['Link loss','link-loss','With the local telemetry link down, the operator sees the last pose, a hold state and unavailable readings. Clearing the fault requires a separate restart.']
+]
+views.forEach(([label,path,caption],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{
+document.querySelectorAll('#gallery button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+document.getElementById('scene').src=path+'.webp';document.getElementById('scene').alt=caption;document.getElementById('caption').textContent=caption}
+document.getElementById('gallery').append(b);if(!i)b.click()})
+document.querySelectorAll('#res button').forEach((b,i)=>{b.onclick=()=>{document.querySelectorAll('#res button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+document.getElementById('values').innerHTML=results.filter(a=>a[0]==b.dataset.w).map((a,i)=>'<tr>'+[a[1],budget[i].loader.toLocaleString('en-US'),a[8].toFixed(2),a[7],a[4].toFixed(2),a[5].toFixed(2),a[6].toFixed(2),a[3].toFixed(1)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')};if(!i)b.click()})
+</script></body></html>

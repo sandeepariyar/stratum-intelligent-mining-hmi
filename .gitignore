@@ -1,0 +1,8 @@
+build*/
+__pycache__/
+*.user
+*.user.*
+.qtcreator/
+*.pkl
+.venv/
+.ruff_cache/
