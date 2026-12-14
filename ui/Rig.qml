@@ -25,6 +25,8 @@ Node {
     Texture {
         id: patina
         source: "../assets/strata.jpg"
+        tilingModeHorizontal: Texture.Repeat
+        tilingModeVertical: Texture.Repeat
         generateMipmaps: true
         mipFilter: Texture.Linear
     }

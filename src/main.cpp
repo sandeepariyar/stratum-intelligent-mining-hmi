@@ -191,11 +191,26 @@ int main(int argc, char **argv)
         win->setProperty("rate", 5);
         sim.cmd("run");
         auto timer = new QTimer(win);
-        QObject::connect(timer, &QTimer::timeout, win, [&] {
+        const int trials = app.arguments().contains("--repeat") ? 3 : 1;
+        QObject::connect(timer, &QTimer::timeout, win, [&, trials, completed = 0]() mutable {
             qInfo() << "sample" << clock.elapsed() << sim.sim.tick << sim.sim.action()
                     << sim.performance.value("rss").toDouble() << sim.performance.value("p95").toDouble();
-            if (sim.sim.phase == Engine::Done || clock.elapsed() > 90000)
-                app.exit(sim.sim.cycles == 1 ? 0 : 1);
+            if (clock.elapsed() > 90000 * trials) {
+                app.exit(1);
+                return;
+            }
+            if (sim.sim.phase != Engine::Done)
+                return;
+            if (sim.sim.cycles != 1) {
+                app.exit(1);
+                return;
+            }
+            if (++completed == trials) {
+                app.exit(0);
+                return;
+            }
+            sim.cmd("reset");
+            sim.cmd("run");
         });
         timer->start(2000);
     }

@@ -2,6 +2,8 @@
 
 An interactive underground load–haul–dump simulator for a fictional battery-electric loader. Built with C++17, Qt Quick, Qt Quick 3D, QML, custom GLSL materials and CMake. The browser build runs the Qt application in WebAssembly.
 
+[Launch the Qt simulator](https://stratum-intelligent-mining-hmi.pages.dev/simulator) · [Explore the case study](https://stratum-intelligent-mining-hmi.pages.dev/) · [Read the measurements](docs/Measurements.md)
+
 ![Loaded E16 reversing at the crossover](docs/haul.webp)
 
 ## Try a cycle
@@ -44,6 +46,7 @@ The following desktop-only switches write evidence to the working directory. Use
 | --benchmark | Record three follow-view samples in bench-1920.json. |
 | --benchmark --small | Repeat at 1280 × 800. |
 | --endurance | Execute one complete mission at 5× and report working set and P95 every two seconds. |
+| --endurance --repeat | Run three consecutive missions at 5x without restarting the process. |
 | --capture | Save one native window capture to frame.png. |
 
 Set QSG_INFO=1 to identify the actual graphics adapter. Set STRATUM_BENCH_DEVICE to that verified label before recording. On Windows set QT_FORCE_STDERR_LOGGING=1 to collect diagnostic messages. Run python tools/report.py RESULTS_DIRECTORY after both benchmark runs to update the measurement tables. The automated test covers the normal and blocked cycle, restricted passage, packet rejection, holds, manual motion, delayed replay, ray budgets, stale suppression and discharge geometry.

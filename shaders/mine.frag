@@ -20,14 +20,30 @@ void MAIN(){
     vec3 albedo=finish.rgb;
     float rough=.0;
     if(kind<2){
-        vec2 uv=kind==0?p.xz:vec2(p.x*.716+p.z,p.y+.273*p.z);
+        vec2 uv=kind==0?p.xz:vec2(p.x*.798+p.z,p.y+.232*p.z+.075*p.x);
         vec3 a=texture(grain,uv*.23).rgb;
         vec3 b=texture(grain,uv*1.234).rgb;
         vec3 c=texture(grain,uv*.611+vec2(.036*a.b,.019*b.b)).rgb;
-        if(kind==1)n=normalize(.64*n+.36*normalize(vec3(-.2,.35,sign(n.z))));
+        if(kind==1){
+            // Cross-project the rock relief on the turnouts and overhead caps.
+            vec2 crossUV=vec2(p.x-.734*p.z,p.y+.13*p.x+.087*p.z);
+            float blend=.25+.55*abs(dot(n.xz,vec2(.634,.773)));
+            vec3 seam=texture(grain,crossUV*.392).rgb;
+            a=mix(a,seam,blend);
+            b=mix(b,texture(grain,crossUV*1.016).rgb,blend);
+            c=mix(c,seam,.57*blend);
+        }
+        if(kind==1)n=normalize(.78*n+.22*normalize(vec3(-.2,.13,sign(n.z))));
         float strata=sin(p.x*.83+p.z*.72+p.y*6.2+4.*a.b);
-        n=normalize(n+vec3(a.r-.5,b.r-.5,a.g-.5)*(kind==0?.46:1.04));
-        rough=.155+.46*a.b+.44*b.b+.46*c.b+.064*strata;
+        // Use the relief channel at two frequencies to preserve texture in the distance.
+        n=normalize(n+vec3(a.r-.5,c.r-.5,a.g-.5)*(kind==0?.42:1.8));
+        rough=.035+.603*a.b+.61*b.b+.459*c.b+.055*strata;
+        if(kind==1){
+            float crack=1.-smoothstep(.17,.398,c.b+.19*(a.b-.5));
+            rough*=1.-.49*crack;
+            albedo*=mix(vec3(.79,.858,.913),vec3(1.121,1.02,.909),smoothstep(.26,.77,a.b));
+            albedo*=.71+.29*smoothstep(.04,1.25,ht);
+        }
         albedo*=rough;
         if(kind==0){
             float track=abs(abs(p.z-23.*clamp(round(p.z/23.),0.,1.))-1.15);
@@ -37,11 +53,17 @@ void MAIN(){
             albedo*=mix(vec3(.82,.886,.92),vec3(1.,.924,.81),a.b);
         }
     }
-    vec3 toLight=vec3((floor((p.x+3.)/9.)*9.+1.)-p.x,5.25-ht,1.3-3.1*sin(p.z*.522));
+    // Blend adjacent bays. A nearest-lamp switch produces vertical lighting seams.
+    float u=fract((p.x-1.)/9.);
+    vec3 toLight=vec3(-9.*u,5.25-ht,1.3-3.1*sin(p.z*.522));
+    vec3 nextLight=toLight+vec3(9.,0.,0.);
     float falloff=1./(1.+.054*dot(toLight,toLight));
+    float other=1./(1.+.054*dot(nextLight,nextLight));
     float key=clamp(dot(n,normalize(toLight)),0.,1.);
+    float nextKey=clamp(dot(n,normalize(nextLight)),0.,1.);
+    float bay=mix(falloff*(.36+1.23*key),other*(.36+1.23*nextKey),smoothstep(.08,.92,u));
     float zone=exp(-.009*dot(rel,rel));
-    vec3 rgb=vec3(.089,.103,.119)+vec3(.53,.624,.71)*falloff*(.31+1.29*key);
+    vec3 rgb=vec3(.102,.121,.137)+vec3(.63,.724,.803)*bay;
     float beam=exp(-.044*local.y*local.y-.063*(ht-1.42)*(ht-1.42))*smoothstep(2.5,6.1,abs(local.x))*exp(-.004*local.x*local.x);
     rgb+=vec3(.59,.54,.438)*beam+.065*zone;
     float spill=exp(-.142*(local.x+6.03)*(local.x+6.03)-.51*local.y*local.y);
@@ -52,7 +74,11 @@ void MAIN(){
         rgb*=max(.08,1.-.94*oc-.6*contact);
     }
     vec3 col=albedo*rgb;
-    if(kind==0)col+=vec3(.157,.185,.213)*pow(max(0.,dot(normalize(v+normalize(toLight)),n)),22.)*rough;
+    if(kind==0){
+        float s0=pow(max(0.,dot(normalize(v+normalize(toLight)),n)),25.);
+        float s1=pow(max(0.,dot(normalize(v+normalize(nextLight)),n)),25.);
+        col+=vec3(.176,.206,.229)*mix(s0,s1,smoothstep(.0,1.,u))*rough;
+    }
     if(kind==2&&ht>4.1)col*=.7+.3*abs(sin(p.x*11.));
     if(finish.a>.92)col=albedo*1.4;
     if(surveyMode)col*=.295;

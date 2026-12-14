@@ -20,7 +20,8 @@ Item {
     property alias counters: view.renderStats
     property real azim: twin || cam === 4 ? orbit : cam === 1 ? 89.9 : cam === 2 ? 54 : cam === 3 ? 180 : ((d.phase >= 1 && d.phase <= 5) ? 62 : d.reverse ? 30 : 148)
     property real elev: twin || cam === 4 ? elevation : cam === 1 ? 89.8 : cam === 2 ? 43 : cam === 3 ? 0 : scan ? 32 : 15
-    property real rad: (twin ? 15.6 + sep * 3.1 : cam === 1 ? 21 : cam === 2 ? 20 : cam === 3 ? 1 : scan ? 17.6 : 12.95) * zoom
+    readonly property real fit: Math.max(1, Math.min(1.5, 1.55 * height / Math.max(width, 1)))
+    property real rad: (twin ? 15.6 + sep * 6.05 : cam === 1 ? 21 : cam === 2 ? 20 : cam === 3 ? 1 : scan ? 17.6 : 12.95) * zoom * (cam === 3 ? 1 : fit)
     property real angle: (azim - turn) * Math.PI / 180
     property real high: elev * Math.PI / 180
     property real eyeH: cam === 3 && !twin ? 2.708 : twin ? 1.52 : cam === 0 ? (m.lift > 15 ? 1.94 : 1.41) : 1.24

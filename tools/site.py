@@ -5,6 +5,8 @@ import gzip, sys, shutil, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
 src, dst = map(pathlib.Path, sys.argv[1:3])
 dst.mkdir(exist_ok=True, parents=True)
+shutil.copyfile(root / "LICENSE", dst / "LICENSE.txt")
+shutil.copyfile(root / "THIRD_PARTY.md", dst / "THIRD_PARTY.md")
 for p in (root / "web").glob("*"):
     if p.is_file():
         shutil.copyfile(p, dst / p.name)

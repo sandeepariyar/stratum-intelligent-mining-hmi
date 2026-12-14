@@ -72,7 +72,7 @@ tbody tr:hover{background:var(--pane)}.notes{display:grid;grid-template-columns:
 <a class="btn" href="simulator.html">Try the detour <span>↗</span></a>
 </section>
 <section id="timings"><span class="k">03 &nbsp; / &nbsp; Graphics engineering</span>
-<div class="split"><h2>Half the triangles.<br>What changed?</h2><p>The lightweight model removes 52.6% of the loader triangles. On this Intel desktop GPU, all three profiles ran near the display’s 60 Hz cadence. The measurable benefit was a smaller mesh allocation. The reduced model showed no consistent frame-time advantage.</p></div>
+<div class="split"><h2>Half the triangles.<br>What changed?</h2><p>The lightweight model removes 53.1% of the loader triangles. The table shows how much mesh memory that saved on the same approach to the loading face. All three profiles ran close to the desktop display's 60 Hz cadence.</p></div>
 <div id="res" class="switch"><button data-w="1920" aria-pressed="true">1920 × 1080</button><button data-w="1280" aria-pressed="false">1280 × 800</button></div>
 <div class="scroll"><table><thead><tr><th>Profile</th><th>Loader triangles</th><th>3D mesh MiB</th><th>Calls</th><th>Mean ms</th><th>P95 ms</th><th>P99 ms</th><th>FPS</th></tr></thead><tbody id="values"></tbody></table></div>
 <div class="notes"><p>Qt 6.11.2 Release, Windows 11, MinGW and Direct3D 11 on Intel UHD Graphics. The follow view replays the same approach at each setting. A 5.5 second sample follows warm-up. Counts are frame-swap intervals. GPU timing was unavailable.</p><p>These are desktop measurements. The industrial and lightweight profiles adjust tessellation, antialiasing and sensor budgets. Embedded Linux deployment, thermal stability and physical machine behavior still need hardware testing.</p></div>
@@ -81,7 +81,7 @@ tbody tr:hover{background:var(--pane)}.notes{display:grid;grid-template-columns:
 <section class="end"><div class="split"><div><span class="k">04 &nbsp; / &nbsp; Validation boundary</span><h2>Where the model ends.</h2></div>
 <div><p>STRATUM is a portfolio simulation. The mine and machine are fictional. LiDAR samples a simplified collision envelope. Pressure and temperature are workload estimates. No controller, hardware emergency stop or certified autonomous function is connected.</p>
 <p>The Windows build is the engineering reference. The browser runs the same C++ and QML through Qt WebAssembly and WebGL 2. A desktop or landscape display is recommended.</p></div></div>
-<div class="row"><a class="btn" href="simulator.html">Run the simulator <span>↗</span></a><a href="https://github.com/sandeepariyar/stratum-intelligent-mining-hmi">Source, references and test data ↗</a></div></section>
+<div class="row"><a class="btn" href="simulator.html">Run the simulator <span>↗</span></a><a href="https://github.com/sandeepariyar/stratum-intelligent-mining-hmi">Source, references and test data ↗</a><a href="LICENSE.txt">GPLv3 license</a><a href="THIRD_PARTY.md">Third-party notices</a></div></section>
 </main><footer><span>Sandeep Pariyar &nbsp; · &nbsp; Senior Design Engineer</span><small>STRATUM &nbsp; / &nbsp; Intelligent Underground Operations</small></footer>
 <script src="measurements.js"></script><script>
 const views=[

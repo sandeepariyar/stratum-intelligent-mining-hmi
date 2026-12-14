@@ -83,7 +83,8 @@ Window {
     Item {
         id: layout
         width: 1600
-        height: app.height / app.scaleUi
+        height: Math.min(1080, app.height / app.scaleUi)
+        y: (app.height - height * app.scaleUi) / 2
         x: (app.width - width * app.scaleUi) / 2
         scale: app.scaleUi
         transformOrigin: Item.TopLeft

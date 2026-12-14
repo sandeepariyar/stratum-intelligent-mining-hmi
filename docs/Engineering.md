@@ -57,6 +57,14 @@ flowchart TD
 - **Diagnostics.** Seven independently toggled scenarios share one bitmask. The status strip selects the highest-priority reason. Active injections and event history remain visible in Diagnostics. A link failure, localization loss, overload, invalid data or overheat holds movement. Clearing the cause leaves travel paused. LiDAR degradation reduces sampling and caps the travel target. The Sim stop latch needs release and a separate restart. Temperature, pressure and energy are first-order workload proxies with illustrative thresholds.
 - **Replay.** Command keys and values are stored with their 50 Hz simulation tick. Replay restores the initial machine and applies them at their recorded ticks, including any initial wait. A new input branches from the replay position. Reset clears the tape. Camera gestures, frame cadence, quality settings and wall-clock timing are outside the tape. The render loop interpolates the last two poses and caps long frame catch-up.
 
+## Material and camera design
+
+The loader uses a single vertex attribute to identify paint, steel, tyres, glass and lamps. A Blender ray bake darkens recesses. Surface variation uses local part coordinates so the marks travel with the bucket and turn with each wheel. Enamel and steel reflect an analytic ceiling gradient, and a height mask concentrates dust on the lower body. The windows are reflective opaque surfaces. The cab camera switches the exterior shell for an interior assembly.
+
+The ground and walls share a tileable relief texture. Two projections break up stretching where the crosscuts leave the main drift. The shader blends light from adjacent bays to avoid a visible seam between lamps. Tyre contact and body shadows use projected falloff functions, so the shadow approximation is least accurate on a tight turn. These approximations avoid a second scene render for shadows or dynamic reflections.
+
+The twin camera widens its framing as parts separate. A second correction increases viewing distance on narrow viewports. The UI is sized for a landscape display. A small portrait window scales the entire console down and may make controls too small for touch.
+
 ## Design and verification boundaries
 
 The publicly available scope descriptions of [ISO 17757](https://www.iso.org/standard/76126.html), [ISO 19014](https://www.iso.org/standard/87718.html) and [IEC 60073](https://webstore.iec.ch/en/publication/587) informed the separation of display and simulation, explicit operating states, and redundant color, icon and text cues. No compliance assessment, hazard analysis, stopping-distance validation or hardware interlock evaluation has been conducted.
